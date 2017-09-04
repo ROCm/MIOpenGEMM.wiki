@@ -8,7 +8,7 @@ template <typename T>
 GemmStatus xgemm(...)
 ```
 
-The parameters, are all described in `gemm.hpp`. There are 4 parameters which we discuss further here as they are non-standard in GEMM APIs. 
+The parameters are all described in `gemm.hpp`. There are 4 parameters which we discuss further here as they are non-standard in GEMM APIs. 3 pertain to workspace, 1 to kernel caching. 
 
 ### Workspace
 
