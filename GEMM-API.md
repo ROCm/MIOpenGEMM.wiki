@@ -1,1 +1,1 @@
-(TODO : link to updated [ducumentation](https://rocmsoftwareplatform.github.io/MIOpenGEMM/doc/html/))
+(TODO : link to updated [documentation](https://rocmsoftwareplatform.github.io/MIOpenGEMM/doc/html/))
