@@ -7,7 +7,7 @@ This Section is not relevant for API users of MIOpenGEMM. It describes the param
              "UNR16_GAL2_PUN1_ICE1_IWI1_SZT0_NAW64_UFO0_MAC64_SKW11_AFI1_MIA0_MAD0"}};
 ```
 
-[[figures/global_tight.png]]
+
 
 The constructor above contains three strings. The first two define parameters specific to matrices `A` and `B` respectively, we refer to these as the "chiral" parameters. The third string defines parameters which do not have a symmetry between `A` and `B`.  
 
@@ -16,6 +16,8 @@ Before we jump into enumerating the parameters, we mention some define some thin
 1) a *load tile* is a sub-rectangle of `A` (`B`) which workgroups (groups of workitems or threads) load from global memory into local memory.  
 
 2) another
+
+[[figures/global_tight.png]]
 
 - `MIC` (one for `A` and one for `B`) is the micro tile length. This is the number of elements of `C` in the `A` (`B`) direction a thread will work on. The total number of elements of `C` a thread works on is the product of the 2 `MIC`s.
 
