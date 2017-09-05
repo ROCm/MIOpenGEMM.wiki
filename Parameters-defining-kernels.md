@@ -14,9 +14,9 @@ The constructor above contains three strings. The first two define parameters sp
 
 - `PAD` (one for `A` and one for `B`) padding of local data memory (LDS). 
 
-- `PLU` (one for `A` and one for `B`) load parallel to unroll? This controls whether a thread loads elements from `A` (`B`) parallel or perpendicular to the unroll direction (unroll direction = `k` direction). 
+- `PLU` (one for `A` and one for `B`) load parallel to unroll ? (`YES` or `NO`) This controls whether a thread loads elements from `A` (`B`) parallel or perpendicular to the unroll direction (unroll direction = `k` direction). This is illustrated in the next figure. 
 
-- `LIW` (one for `A` and one for `B`) loads inter-woven? This controls whether the elements that threads load from global memory (`A` for `A_LIW` and `B` for `B_LIW`) are inter-woven with other threads, or if the elements loaded are contiguous in the matrix. 
+- `LIW` (one for `A` and one for `B`) loads are inter-woven ? (`YES` or `NO`) This controls whether the elements that a thread loads from global memory (from `A` and `B`) are inter-woven with other threads, or if the elements loaded are contiguous in the matrix. This is illustrated in the following figure,
 
 [[figures/loadpattern.png]]
 
