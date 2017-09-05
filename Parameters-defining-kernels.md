@@ -1,4 +1,4 @@
-This Section is not relevant for API users of MIOpenGEMM. It describes the parameters in C++ class `HyPas` which define the OpenCL kernel strings. A`HyPas` object is defined by 27 parameters. An example is,
+This Section is not relevant for API users of MIOpenGEMM. It describes the parameters in C++ class `HyPas` which define the OpenCL kernel strings. A `HyPas` object is defined by 27 parameters. An example is,
 
 ```c++
   HyPas hyperparameters
@@ -8,13 +8,16 @@ This Section is not relevant for API users of MIOpenGEMM. It describes the param
 ```
 
 
+
 The constructor above contains three strings. The first two define parameters specific to matrices `A` and `B` respectively, we refer to these as the "chiral" parameters. The third string defines parameters which do not have a symmetry between `A` and `B`.  
 
 Before we jump into enumerating the parameters, we mention some define some things which will be needed to understand them.
 
-1) a *load tile* is a sub-rectangle of `A` (`B`) which workgroups (groups of workitems or threads) load from global memory into local memory.  
+1) A *load tile* is a rectangular region of `A` (`B`) which a workgroup (a group of workitems or threads) loads from global memory into local memory.  Loads tiles are illustrated in red and yellow in the next figure. 
 
 2) another
+
+[[figures/global_tight.png]]
 
 - `MIC` (one for `A` and one for `B`) is the micro tile length. This is the number of elements of `C` in the `A` (`B`) direction a thread will work on. The total number of elements of `C` a thread works on is the product of the 2 `MIC`s.
 
