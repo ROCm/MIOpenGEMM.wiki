@@ -1,0 +1,52 @@
+This Section is not relevant for API users of MIOpenGEMM, it describes the parameters `HyPas` which define the OpenCL kernel strings. A`HyPas` is defined by 27 parameters, an example is,
+
+```c++
+  HyPas hyperparameters
+          {{"MIC1_PAD1_PLU1_LIW1_MIW1_WOS0_VEW1",
+            "MIC2_PAD2_PLU0_LIW0_MIW1_WOS0_VEW4",
+             "UNR16_GAL2_PUN1_ICE1_IWI1_SZT0_NAW64_UFO0_MAC64_SKW11_AFI1_MIA0_MAD0"}};
+```
+
+The constructor above contains three strings. The first two define parameters specific to matrices `A` and `B` respectively, we refer to then as "chiral" parameters, belonging to namespace Chi in `enums.hpp`. The third string defines parameters which do not have this `A`-`B` symmetry.  
+
+- `MIC` (one for `A` and one for `B`) micro tile dimension. This is the number of elements of `C` in the `A` (`B`) direction a thread will work on. The total number of elements of `C` a thread works on is the product of the 2 `MIC`s, that is `A_MIC` x `B_MIC`. 
+
+- `PAD` (one for `A` and one for `B`) padding of local data memory (LDS). 
+
+- `PLU` (one for `A` and one for `B`) load parallel to unroll? This controls whether a thread loads elements from `A` (`B`) parallel or perpendicular to the unroll direction (unroll direction = `k` direction). 
+
+- `LIW` (one for `A` and one for `B`) loads inter-woven? This controls whether the elements that threads load from global memory (`A` for `A_LIW` and `B` for `B_LIW`) are inter-woven with other threads, or if the elements loaded are contiguous in the matrix. 
+
+- `MIW` (one for `A` and one for `B`) micro inter-woven? This controls whether the elements of `C` which a thread processes are inter-woven or contiguous in `C`
+
+- `WOS` (one for `A` and one for `B`) workspace type. This is one of `UNUSED`, `COPY` and `NFORM`. `UNUSED` indicates an in-place GEMM, where elements are loaded directly from `A` (`B`) to LDS. `COPY` indicates that elements are copied from `A` (`B`) retaining the same overall layout (transposes are unchanged) except from an increases leading dimension stride ldA (ldB). This can help when the leading dimension stride has a large power of 2 as a factor. `NFORM` is the "row-within-column" format used in Matsumoto et al (2011). 
+
+- `VEW` (one for `A` and one for `B`) vector width. When loading from global to LDS, the vector width can be sometimes be set to 2 or 4 as opposed to the default 1. 
+
+- `UNR` unroll length. The number of elements of `C` that a workgroup loads into LDS at a time. This must be the same for `A` and `B`, as the loaded *load tiles* from `A` and `B` are then multiplied together.   
+
+- `GAL` group allocation. This controls how workgroups IDs are mapped to *macro tiles* in `C` one of `BYROW`, `BYCOL`  and `SUCOL`. If `BYROW`, workgroups are mapped row-by-row. If `BYCOL`, workgroups are mapped column-by-column`. If `SUCOL`, workgroups are mapped by blocks within super-columns. 
+
+
+- `PUN` pragma unroll. If this is `YES` then ```#pragma unroll``` is inserted liberally around most for-loops.
+
+- `ICE` number of workitems (threads) per `C` element. The standard GEMM algorithm has each element of `C` processed by 1 thread, but it is possible to divide work in the `k`-direction between threads which then write their results to `C` atomically when complete.    
+
+- `IWI` inter-weave the workitems. This describes, when `ICE` > 1, how work in the `k`-direction is divided between threads.  if `IWI` is `YES`, then the work is divided at a granularity of `UNR`. If `IWI` is `NO` then threads process contiguous sections of `C`.  
+
+- `SZT` use size_t. If `YES`, then all integer types appearing in the OpenCL kernel string will be u_long. This parameter is more for debugging, `SZT` is never `YES` for optimal performance.  
+
+- `NAW` controls the super-column width when `GAL` is `SUCOL`. If `GAL` is not `SUCOL`, `NAW` has no effect. `NAW` is the number of work-groups in a block. 
+
+- `UFO` unroll for offset. If `UFO` is `YES`, work-groups are shifted in the `k`-direction by an amount dependent on their position in `C` (starting row and column). This results in first load tiles being outside of `C`, which is handled in the same way as when `UNR` is not a multiple of `k`. See HERE for more details. 
+
+- `MAC` number of macro-tile threads. This is exactly `local_worksize` in OpenCL 
+
+- `SKW` skewness. This describes how micro-tiles (threads) are packed into the macro-tile. More specifically, the elongation of work-groups. Suppose `MAC` is 64. This could be made up of a `1x64` or `2x32` or `4x16` or `8x8` or `16x4` or 32x2` or `64x1` grid of threads. 
+
+- `AFI` `A` first. This determines whether loops over `A` and `B` should be over the `A` or `B` dimension first, and whether loads from global memory should have `A` before `B`. In theory this should not make a difference, but we have found that "shaking up the compiler" can sometimes help.  
+
+- `MIA` micro `A` first. This controls whether threads are mapped to micro tiles by row (`A`) or column (`B`). 
+
+- `MAD` mad operation. if `YES`, then the inner-most looks like `c = mad(a, b, c)` otherwise it looks like `c += a*b` 
+
