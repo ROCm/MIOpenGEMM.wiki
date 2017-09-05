@@ -18,6 +18,8 @@ The constructor above contains three strings. The first two define parameters sp
 
 - `LIW` (one for `A` and one for `B`) loads inter-woven? This controls whether the elements that threads load from global memory (`A` for `A_LIW` and `B` for `B_LIW`) are inter-woven with other threads, or if the elements loaded are contiguous in the matrix. 
 
+[[figures/loadpattern.png]]
+
 - `MIW` (one for `A` and one for `B`) micro inter-woven? This controls whether the elements of `C` which a thread processes are inter-woven or contiguous in `C`
 
 - `WOS` (one for `A` and one for `B`) workspace type. This is one of `UNUSED`, `COPY` and `NFORM`. `UNUSED` indicates an in-place GEMM, where elements are loaded directly from `A` (`B`) to LDS. `COPY` indicates that elements are copied from `A` (`B`) retaining the same overall layout (transposes are unchanged) except from an increases leading dimension stride ldA (ldB). This can help when the leading dimension stride has a large power of 2 as a factor. `NFORM` is the "row-within-column" format used in Matsumoto et al (2011). 
