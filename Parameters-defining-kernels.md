@@ -16,7 +16,7 @@ The constructor above contains three strings. The first two define parameters sp
 
 - `PLU` (one for `A` and one for `B`) load parallel to unroll ? (`YES` or `NO`) This controls whether a thread loads elements from `A` (`B`) parallel or perpendicular to the unroll direction (unroll direction = `k` direction). This is illustrated in the next figure. 
 
-- `LIW` (one for `A` and one for `B`) loads are inter-woven ? (`YES` or `NO`) This controls whether the elements that a thread loads from global memory (from `A` and `B`) are inter-woven with other threads, or if the elements loaded are contiguous in the matrix. This is illustrated in the following figure,
+- `LIW` (one for `A` and one for `B`) loads are inter-woven ? (`YES` or `NO`) This controls whether the elements that a thread loads from global memory (from `A` and `B`) are inter-woven with other threads, or if the elements loaded are contiguous in the matrix. This is illustrated in the following figure. Suppose there are 16 threads loading a tile (of `A` or `B` with `UNR = 4` and `macro = 8`). That means loading 2 elements for each thread.
 
 [[figures/loadpattern.png]]
 
