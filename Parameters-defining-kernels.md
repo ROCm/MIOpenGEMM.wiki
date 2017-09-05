@@ -26,9 +26,9 @@ The constructor above contains three strings. The first two define parameters sp
 
 - `UNR` unroll length. The number of elements of `C` that a workgroup loads into LDS at a time. This must be the same for `A` and `B`, as the loaded *load tiles* from `A` and `B` are then multiplied together.   
 
-- `GAL` group allocation. This controls how workgroups IDs are mapped to *macro tiles* in `C` one of `BYROW`, `BYCOL`  and `SUCOL`. If `BYROW`, workgroups are mapped row-by-row. If `BYCOL`, workgroups are mapped column-by-column`. If `SUCOL`, workgroups are mapped by blocks within super-columns. 
+- `GAL` group allocation. This controls how workgroup IDs are mapped to *macro tiles* in `C`. `GAL` is one of `BYROW`, `BYCOL`  and `SUCOL`. If it is `BYROW`, workgroups are mapped row-by-row. If it is `BYCOL`, workgroups are mapped column-by-column. Otherwise if it is `SUCOL`, workgroups are mapped by blocks within super-columns. This is illustrated in the figure below. 
 
-
+[[figures/ga.png]]
 
 - `PUN` pragma unroll. If this is `YES` then ```#pragma unroll``` is inserted liberally around most for-loops.
 
