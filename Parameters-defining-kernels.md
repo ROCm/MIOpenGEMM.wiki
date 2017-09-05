@@ -7,6 +7,7 @@ This Section is not relevant for API users of MIOpenGEMM, it describes the param
              "UNR16_GAL2_PUN1_ICE1_IWI1_SZT0_NAW64_UFO0_MAC64_SKW11_AFI1_MIA0_MAD0"}};
 ```
 
+
 The constructor above contains three strings. The first two define parameters specific to matrices `A` and `B` respectively, we refer to then as "chiral" parameters, belonging to namespace Chi in `enums.hpp`. The third string defines parameters which do not have this `A`-`B` symmetry.  
 
 - `MIC` (one for `A` and one for `B`) micro tile dimension. This is the number of elements of `C` in the `A` (`B`) direction a thread will work on. The total number of elements of `C` a thread works on is the product of the 2 `MIC`s, that is `A_MIC` x `B_MIC`. 
@@ -26,6 +27,7 @@ The constructor above contains three strings. The first two define parameters sp
 - `UNR` unroll length. The number of elements of `C` that a workgroup loads into LDS at a time. This must be the same for `A` and `B`, as the loaded *load tiles* from `A` and `B` are then multiplied together.   
 
 - `GAL` group allocation. This controls how workgroups IDs are mapped to *macro tiles* in `C` one of `BYROW`, `BYCOL`  and `SUCOL`. If `BYROW`, workgroups are mapped row-by-row. If `BYCOL`, workgroups are mapped column-by-column`. If `SUCOL`, workgroups are mapped by blocks within super-columns. 
+
 
 
 - `PUN` pragma unroll. If this is `YES` then ```#pragma unroll``` is inserted liberally around most for-loops.
