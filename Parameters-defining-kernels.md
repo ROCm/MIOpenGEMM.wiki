@@ -1,4 +1,4 @@
-This Section is not relevant for API users of MIOpenGEMM. It describes the parameters in C++ class `HyPas` which define the OpenCL kernel strings. A`HyPas` object is defined by 27 parameters. An example is,
+This Section is not relevant for API users of MIOpenGEMM. It describes the parameters in C++ class `HyPas` which define the OpenCL kernel strings. A `HyPas` object is defined by 27 parameters. An example is,
 
 ```c++
   HyPas hyperparameters
@@ -13,7 +13,7 @@ The constructor above contains three strings. The first two define parameters sp
 
 Before we jump into enumerating the parameters, we mention some define some things which will be needed to understand them.
 
-1) a *load tile* is a sub-rectangle of `A` (`B`) which workgroups (groups of workitems or threads) load from global memory into local memory.  
+1) A *load tile* is a rectangular region of `A` (`B`) which a workgroup (a group of workitems or threads) loads from global memory into local memory.  Loads tiles are illustrated in red and yellow in the next figure. 
 
 2) another
 
