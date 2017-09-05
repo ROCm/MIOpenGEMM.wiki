@@ -32,7 +32,7 @@ At a high level, workgroups sequentially load the *load tiles* needed for their 
 
 [[figures/loadpattern.png]]
 
-- `MIW` (one for `A` and one for `B`) micro inter-woven? This controls whether the elements of `C` which a thread processes are inter-woven or contiguous in `C`
+- `MIW` (one for `A` and one for `B`) micro inter-woven? (`YES` or `NO`) This controls whether the elements of `C` which a thread processes are inter-woven or contiguous in `C`, as illustrated in the following figure.
 
 [[figures/computepattern.png]]
 
