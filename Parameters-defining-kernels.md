@@ -34,6 +34,8 @@ At a high level, workgroups sequentially load the *load tiles* needed for their 
 
 - `MIW` (one for `A` and one for `B`) micro inter-woven? This controls whether the elements of `C` which a thread processes are inter-woven or contiguous in `C`
 
+[[figures/computepattern.png]]
+
 - `WOS` (one for `A` and one for `B`) workspace type. This is one of `UNUSED`, `COPY` and `NFORM`. `UNUSED` indicates an in-place GEMM, where elements are loaded directly from `A` (`B`) to LDS. `COPY` indicates that elements are copied from `A` (`B`) retaining the same overall layout (transposes are unchanged) except from an increases leading dimension stride ldA (ldB). This can help when the leading dimension stride has a large power of 2 as a factor. `NFORM` is the "row-within-column" format used in Matsumoto et al (2011). 
 
 - `VEW` (one for `A` and one for `B`) vector width. When loading from global to LDS, the vector width can be sometimes be set to 2 or 4 as opposed to the default 1. 
