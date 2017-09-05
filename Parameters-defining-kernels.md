@@ -1,4 +1,4 @@
-This Section is not relevant for API users of MIOpenGEMM, it describes the parameters `HyPas` which define the OpenCL kernel strings. A`HyPas` is defined by 27 parameters, an example is,
+This Section is not relevant for API users of MIOpenGEMM. It describes the parameters in C++ class `HyPas` which define the OpenCL kernel strings. A`HyPas` object is defined by 27 parameters. An example is,
 
 ```c++
   HyPas hyperparameters
@@ -8,11 +8,17 @@ This Section is not relevant for API users of MIOpenGEMM, it describes the param
 ```
 
 
-The constructor above contains three strings. The first two define parameters specific to matrices `A` and `B` respectively, we refer to then as "chiral" parameters, belonging to namespace Chi in `enums.hpp`. The third string defines parameters which do not have this `A`-`B` symmetry.  
+The constructor above contains three strings. The first two define parameters specific to matrices `A` and `B` respectively, we refer to these as the "chiral" parameters. The third string defines parameters which do not have a symmetry between `A` and `B`.  
 
-- `MIC` (one for `A` and one for `B`) micro tile dimension. This is the number of elements of `C` in the `A` (`B`) direction a thread will work on. The total number of elements of `C` a thread works on is the product of the 2 `MIC`s, that is `A_MIC` x `B_MIC`. 
+Before we jump into enumerating the parameters, we mention some define some things which will be needed to understand them.
 
-- `PAD` (one for `A` and one for `B`) padding of local data memory (LDS). 
+1) a *load tile* is a sub-rectangle of `A` (`B`) which workgroups (groups of workitems or threads) load from global memory into local memory.  
+
+2) another
+
+- `MIC` (one for `A` and one for `B`) is the micro tile length. This is the number of elements of `C` in the `A` (`B`) direction a thread will work on. The total number of elements of `C` a thread works on is the product of the 2 `MIC`s.
+
+- `PAD` (one for `A` and one for `B`) is the padding applied to a load tile of local data memory (LDS). 
 
 - `PLU` (one for `A` and one for `B`) load parallel to unroll ? (`YES` or `NO`) This controls whether a thread loads elements from `A` (`B`) parallel or perpendicular to the unroll direction (unroll direction = `k` direction). This is illustrated in the next figure. 
 
