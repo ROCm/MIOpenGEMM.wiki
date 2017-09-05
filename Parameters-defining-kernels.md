@@ -7,7 +7,7 @@ This Section is not relevant for API users of MIOpenGEMM. It describes the param
              "UNR16_GAL2_PUN1_ICE1_IWI1_SZT0_NAW64_UFO0_MAC64_SKW11_AFI1_MIA0_MAD0"}};
 ```
 
-[[figures/main_tight.png]]
+[[figures/global_tight.png]]
 
 The constructor above contains three strings. The first two define parameters specific to matrices `A` and `B` respectively, we refer to these as the "chiral" parameters. The third string defines parameters which do not have a symmetry between `A` and `B`.  
 
