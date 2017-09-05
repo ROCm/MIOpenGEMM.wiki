@@ -11,13 +11,15 @@ This Section is not relevant for API users of MIOpenGEMM. It describes the param
 
 The constructor above contains three strings. The first two define parameters specific to matrices `A` and `B` respectively, we refer to these as the "chiral" parameters. The third string defines parameters which do not have a symmetry between `A` and `B`.  
 
-Before we jump into enumerating the parameters, we mention some define some things which will be needed to understand them.
+Before we jump into enumerating the parameters, we mention things which will be needed to understand them and give an overview of the basic GEMM algorithm.
 
 1) A *load tile* is a rectangular region of `A` (`B`) which a workgroup (a group of workitems or threads) loads from global memory into local memory.  Loads tiles are illustrated in red and yellow in the next figure. 
 
-2) another
+2) A *macro tile* is a rectangular region of `C` which a workgroup works on. One macro tile is illustrated in the following figure, in peppermint green. 
 
 [[figures/global_tight.png]]
+
+At a high level, workgroups sequentially load the *load tiles* needed for their *macro tile* from global memory into local memory. From local memory, each thread in the workgroup then loads some elements into private memory (registers) and does the muultiplications required. This tried-and-tested approach to implementing GEMM has been around for a while, see for example Volkov, V. and Demmel, J. W. (2008). 
 
 - `MIC` (one for `A` and one for `B`) is the micro tile length. This is the number of elements of `C` in the `A` (`B`) direction a thread will work on. The total number of elements of `C` a thread works on is the product of the 2 `MIC`s.
 
