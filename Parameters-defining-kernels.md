@@ -17,7 +17,7 @@ Before we jump into enumerating the parameters, we mention things which will be 
 
 2) A *macro tile* is a rectangular region of `C` which a workgroup works on. One macro tile is illustrated in the following figure, in peppermint green. 
 
-[[figures/global_tight.png]]
+[[figures/global_tight2.png]]
 
 At a high level, workgroups sequentially load the *load tiles* needed for their *macro tile* from global memory into local memory. From local memory, each thread in the workgroup then loads some elements into private memory (registers) and does the muultiplications required. This tried-and-tested approach to implementing GEMM was used by [Volkov, V. and Demmel, J. W. (2008)](http://dl.acm.org/citation.cfm?id=1413402). 
 
@@ -30,11 +30,11 @@ At a high level, workgroups sequentially load the *load tiles* needed for their 
 
 - `LIW` (one for `A` and one for `B`) loads are inter-woven ? (`YES` or `NO`) This controls whether the elements that a thread loads from global memory (from `A` and `B`) are inter-woven with other threads, or if the elements loaded are contiguous in the matrix. This is illustrated in the following figure. Suppose there are 16 threads loading a tile (of `A` or `B` with `UNR = 4` and `macro = 8`). That means loading 2 elements for each thread.
 
-[[figures/loadpattern.png]]
+[[figures/loadpattern2.png]]
 
 - `MIW` (one for `A` and one for `B`) micro inter-woven? (`YES` or `NO`) This controls whether the elements of `C` which a thread processes are inter-woven or contiguous in `C`, as illustrated in the following figure.
 
-[[figures/computepattern1.png]]
+[[figures/computepattern2.png]]
 
 - `WOS` (one for `A` and one for `B`) workspace type. This is one of `UNUSED`, `COPY` and `NFORM`. `UNUSED` indicates an in-place GEMM, where elements are loaded directly from `A` (`B`) to LDS. `COPY` indicates that elements are copied from `A` (`B`) retaining the same overall layout (transposes are unchanged) except from an increases leading dimension stride ldA (ldB). This can help when the leading dimension stride has a large power of 2 as a factor. `NFORM` is the "row-within-column" format used in Matsumoto et al (2011). 
 
@@ -44,7 +44,7 @@ At a high level, workgroups sequentially load the *load tiles* needed for their 
 
 - `GAL` group allocation. This controls how workgroup IDs are mapped to *macro tiles* in `C`. `GAL` is one of `BYROW`, `BYCOL`  and `SUCOL`. If it is `BYROW`, workgroups are mapped row-by-row. If it is `BYCOL`, workgroups are mapped column-by-column. Otherwise if it is `SUCOL`, workgroups are mapped by blocks within super-columns. This is illustrated in the figure below. 
 
-[[figures/ga.png]]
+[[figures/ga2.png]]
 
 - `PUN` pragma unroll. If this is `YES` then ```#pragma unroll``` is inserted liberally around most for-loops.
 
