@@ -54,7 +54,7 @@ TODO : figure
 
 - `PUN` pragma unroll. If this is `YES` then ```#pragma unroll``` is inserted liberally around most for-loops.
 
-- `ICE` number of workitems (threads) per `C` element. The standard GEMM algorithm has each element of `C` processed by 1 thread, but it is possible to divide work in the `k`-direction between threads which then write their results to `C` atomically when complete. In the first figure, if red and yellow unroll tiles are processed by separate work groups, then `ICE` is 1
+- `ICE` number of workitems (threads) per `C` element. The standard GEMM algorithm has each element of `C` processed by 1 thread, but it is possible to divide work in the `k`-direction between threads which then write their results to `C` atomically when complete. In the first figure, if red and yellow unroll tiles are processed by separate work groups, then `ICE` is 1.
 
 - `IWI` inter-weave the `ICE` (above). This describes, when `ICE` > 1, how work in the `k`-direction is divided between threads.  if `IWI` is `YES`, then the work is divided at a granularity of `UNR`. In other words, if `IWI` is `YES`, workgroup regions are inter-woven. In the first figure `IWI` is `YES`. If `IWI` is `NO` then threads process contiguous sections of `C`, so in figure 1 a first workgroup would process the first the unrolls and a second workgroup would process unrolls 4 (red), 5 (yellow) and 6 (red). 
 
@@ -62,7 +62,9 @@ TODO : figure
 
 - `NAW` controls the super-column width when `GAL` is `SUCOL`. If `GAL` is not `SUCOL`, `NAW` has no effect. `NAW` is the number of work-groups in a block. 
 
-- `UFO` unroll for offset. If `UFO` is `YES`, work-groups are shifted in the `k`-direction by an amount dependent on their position in `C` (starting row and column). This results in first load tiles being outside of `C`, which is handled in the same way as when `UNR` is not a multiple of `k`. See HERE for more details. 
+- `UFO` unroll for offset. If `UFO` is `YES`, work-groups are shifted in the unroll-direction by an amount Y0, which is dependent on their position in `C` (row and column). This means that the first load tiles are outside of `C` by an amount Y0. This edge case is handled in the same way as when `UNR` is not a multiple of `k`, as described HERE : TODO link to edge cases page. In general when `UFO` is `ON` performance is worse, but occasionally it helps. Y0 = (13 * ida + 7 * idb)%`UNR` where ida and idb are the workgroups coordinates in the `C` grid. 
+
+[[figures/global2.png]]
 
 - `MAC` number of macro-tile threads. This is exactly `local_worksize` in OpenCL 
 
