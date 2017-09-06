@@ -62,13 +62,15 @@ TODO : figure
 
 - `NAW` controls the super-column width when `GAL` is `SUCOL`. If `GAL` is not `SUCOL`, `NAW` has no effect. `NAW` is the number of work-groups in a block. 
 
-- `UFO` unroll for offset. If `UFO` is `YES`, work-groups are shifted in the unroll-direction by an amount Y0, which is dependent on their position in `C` (row and column). This means that the first load tiles are outside of `C` by an amount Y0. This edge case is handled in the same way as when `UNR` is not a multiple of `k`, as described HERE : TODO link to edge cases page. In general when `UFO` is `ON` performance is worse, but occasionally it helps. Y0 = (13 * ida + 7 * idb)%`UNR` where ida and idb are the workgroups coordinates in the `C` grid. 
+- `UFO` unroll for offset. If `UFO` is `YES`, work-groups are shifted in the unroll-direction by an amount Y0, which is dependent on their position in `C` (row and column). This means that the first load tiles are outside of `C` by an amount Y0. This edge case is handled in the same way as when `UNR` is not a multiple of `k`, as described HERE : TODO link to edge cases page. In general when `UFO` is `ON` performance is worse, but occasionally it helps. Y0 = (13 * ida + 7 * idb)% `UNR` where ida and idb are the workgroups coordinates in the `C` grid. 
 
 [[figures/global2.png]]
 
-- `MAC` number of macro-tile threads. This is exactly `local_worksize` in OpenCL 
+- `MAC` number of macro-tile threads. This is exactly `local_worksize` in OpenCL. In the running example on this page it is 16, in practice performance is normally best when it is 64 or 256, at least on a Fiji Nano GPU.
 
-- `SKW` skewness. This describes how micro-tiles (threads) are packed into the macro-tile. More specifically, the elongation of work-groups. Suppose `MAC` is 64. This could be made up of a `1x64` or `2x32` or `4x16` or `8x8` or `16x4` or 32x2` or `64x1` grid of threads. 
+- `SKW` skewness. This describes how micro-tiles (threads) are packed into the macro-tile. More specifically, the elongation of work-groups. Suppose `MAC` is 64. This could be made up of a `1x64` or `2x32` or `4x16` or `8x8` or `16x4` or `32x2` or `64x1` grid of threads. 
+
+TODO : figure
 
 - `AFI` `A` first. This determines whether loops over `A` and `B` should be over the `A` or `B` dimension first, and whether loads from global memory should have `A` before `B`. In theory this should not make a difference, but we have found that "shaking up the compiler" can sometimes help.  
 
