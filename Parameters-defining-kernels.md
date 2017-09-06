@@ -24,6 +24,8 @@ At a high level, the algorithm works as follows. Workgroups sequentially load th
 
 - `MIC` (one for `A` and one for `B`) is the micro tile length. This is the number of elements of `C` in the `A` (`B`) direction a thread will work on. The total number of elements of `C` a thread works on is the product of the 2 `MIC`s. Each thread is allocated registers (private memory) of size `MIC-A` + `MIC-B` + `MIC-A`.`MIC_B`, where the third term are registers used to accumulate the outer product of the first two.
 
+[[figures/registers.png]]
+
 - `PAD` (one for `A` and one for `B`) is the padding applied to a load tile of local data memory (LDS). 
 
 - `PLU` (one for `A` and one for `B`) load parallel to unroll ? (`YES` or `NO`) This controls whether a thread loads elements from `A` (`B`) parallel or perpendicular to the unroll direction (unroll direction = `k` direction). This is illustrated in the next figure. 
