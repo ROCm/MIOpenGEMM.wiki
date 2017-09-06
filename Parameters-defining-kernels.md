@@ -40,9 +40,8 @@ At a high level, the algorithm works as follows. Workgroups sequentially load th
 
 [[figures/computepattern2.png]]
 
-- `WOS` (one for `A` and one for `B`) workspace type. This is one of `UNUSED`, `COPY` and `NFORM`. `UNUSED` indicates an in-place GEMM, where elements are loaded directly from `A` (`B`) to LDS. `COPY` indicates that elements are copied from `A` (`B`) retaining the same overall layout (transposes are unchanged) except from an increases leading dimension stride ldA (ldB). This can help when the leading dimension stride has a large power of 2 as a factor. `NFORM` is the "row-within-column" format used in Matsumoto et al (2011). 
-
-TODO : figure 
+- `WOS` (one for `A` and one for `B`) workspace type. This is one of `UNUSED`, `COPY` and `NFORM`. `UNUSED` indicates an in-place GEMM, where elements are loaded directly from `A` (`B`) to LDS. `COPY` indicates that elements are copied from `A` (`B`) retaining the same overall layout (transposes are unchanged) except from an increases leading dimension stride ldA (ldB). This can help when the leading dimension stride has a large power of 2 as a factor. `NFORM` is the "row-within-column" format used in 
+[Matsumoto et al., (2012) ](http://ieeexplore.ieee.org/document/6354699/).
 
 - `VEW` (one for `A` and one for `B`) vector width. When loading from global to LDS, the vector width can be sometimes be set to 2 or 4 as opposed to the default 1. 
 
@@ -68,9 +67,9 @@ TODO : figure
 
 - `MAC` number of macro-tile threads. This is exactly `local_worksize` in OpenCL. In the running example on this page it is 16, in practice performance is normally best when it is 64 or 256, at least on a Fiji Nano GPU.
 
-- `SKW` skewness. This describes how micro-tiles (threads) are packed into the macro-tile. More specifically, the elongation of work-groups. Suppose `MAC` is 64. This could be made up of a `1x64` or `2x32` or `4x16` or `8x8` or `16x4` or `32x2` or `64x1` grid of threads. 
-
-TODO : figure
+- `SKW` skewness. This describes how micro-tiles (threads) are packed into the macro-tile. More specifically, the elongation of work-groups. Suppose `MAC` is 64. This could be made up of a `1x64` or `2x32` or `4x16` or `8x8` or `16x4` or `32x2` or `64x1` grid of threads. We choose an integer `skw0` to correspond the square grid, `8x8` is this example.  When `MAC` is a squared integer, like 16 or 64, macro tile size is determined as follows:  
+  `macro-A` = `mic-A` . sqrt(`MAC`) . 2^(`skw0`/`SKW`)  
+  `macro-B` = `mic-B` . sqrt(`MAC`) . 2^(`SKW`/`skw0`). 
 
 - `AFI` `A` first. This determines whether loops over `A` and `B` should be over the `A` or `B` dimension first, and whether loads from global memory should have `A` before `B`. In theory this should not make a difference, but we have found that "shaking up the compiler" can sometimes help.  
 
