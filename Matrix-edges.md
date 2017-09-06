@@ -11,6 +11,6 @@ We use an approach similar to the pointer shift approach proposed in [Nath et al
 
 Note that after the shift, the macro tiles of 2,3,8,9,10 and 11 overlap with 1,4,6 and 7. Therefore, when 2,3,8,9,10 and 11 write their final results to `C` at the end, they must only write if not already written by 1,4,6 or 7. This branching is less costly than the branching in computing (the second approach above), as it is only done once at the end of the threads execution. 
 
-## When `A` and `B` are not perfectly tiles by load tiles
+## When `A` and `B` are not perfectly tiled by load tiles
 
 The remaining edge case to consider is when `k` % `UNR` is non-zero. We handle this case by branching between threads on the load tile. Instead of reading an out of bounds element of `A` or `B` into local memory, a thread places a zero in local memory. This branching seems unavoidable.       
