@@ -22,7 +22,7 @@ Before we jump into enumerating the parameters, we present definitions which wil
 At a high level, the algorithm works as follows. Workgroups sequentially load the load tiles needed for their macro tile from global memory into local memory. From local memory, each thread in the workgroup then loads some elements into private memory (registers) and does the multiplications required. Finally scaling is done with alpha and beta and the result is written back to C in global memory. This tried-and-tested approach to implementing GEMM seems to have first been used by [Volkov, V. and Demmel, J. W. (2008)](http://dl.acm.org/citation.cfm?id=1413402). 
 
 
-- `MIC` (one for `A` and one for `B`) is the micro tile length. This is the number of elements of `C` in the `A` (`B`) direction a thread will work on. The total number of elements of `C` a thread works on is the product of the 2 `MIC`s.
+- `MIC` (one for `A` and one for `B`) is the micro tile length. This is the number of elements of `C` in the `A` (`B`) direction a thread will work on. The total number of elements of `C` a thread works on is the product of the 2 `MIC`s. Each thread is allocated registers (private memory) of size `MIC-A` + `MIC-B` + `MIC-A`.`MIC_B`, where the third term are registers used to accumulate the outer product of the first two.
 
 - `PAD` (one for `A` and one for `B`) is the padding applied to a load tile of local data memory (LDS). 
 
