@@ -26,7 +26,9 @@ At a high level, the algorithm works as follows. Workgroups sequentially load th
 
 [[figures/registers1.png]]
 
-- `PAD` (one for `A` and one for `B`) is the padding applied to a load tile in local data memory (LDS). 
+- `PAD` (one for `A` and one for `B`) is the padding applied to a load tile in local data memory (LDS). This is illustrated in the figure below. The >s in the figure denote coalesced memory direction.
+
+[[figures/pad.png]]
 
 - `PLU` (one for `A` and one for `B`) load parallel to unroll ? (`YES` or `NO`) This controls whether a thread loads elements from `A` (`B`) parallel or perpendicular to the unroll direction (unroll direction = `k` direction). This is illustrated in the next figure. 
 
