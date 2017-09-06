@@ -1,4 +1,4 @@
-This Section is not relevant for API users of MIOpenGEMM. It describes the parameters in C++ class `HyPas` which define the OpenCL kernel strings. A `HyPas` object is defined by 27 parameters. An example is,
+This Section is not important for end users of MIOpenGEMM. It describes the parameters in the C++ class `HyPas` which define the OpenCL GEMM kernel strings. A `HyPas` object is defined by 27 parameters. An example is,
 
 ```c++
   HyPas hyperparameters
@@ -9,20 +9,20 @@ This Section is not relevant for API users of MIOpenGEMM. It describes the param
 
 
 
-The constructor above contains three strings. The first two define parameters specific to matrices `A` and `B` respectively, we refer to these as the "chiral" parameters. The third string defines parameters which do not have a symmetry between `A` and `B`.  
+The construction above involves three strings. The first two define parameters specific to matrices `A` and `B` respectively, we refer to these as the *chiral* parameters. The third string defines parameters which are not symmetrical between `A` and `B`.
 
-Before we jump into enumerating the parameters, we mention things which will be needed to understand them and give an overview of the basic GEMM algorithm.
+Before we jump into enumerating the parameters, we present definitions which will be needed to understand them, and give an overview of the basic GEMM algorithm.
 
-1) A *load tile* is a rectangular region of `A` (`B`) which a workgroup (a group of workitems or threads) loads from global memory into local memory.  Loads tiles are illustrated in red and yellow in the next figure. 
+1) A *load tile* is a rectangular region of `A` (`B`) which a workgroup (a group of workitems, or threads) loads from global memory into local memory.  Load tiles are illustrated in red and yellow in the next figure. 
 
-2) A *macro tile* is a rectangular region of `C` which a workgroup works on. One macro tile is illustrated in the following figure, in peppermint green. 
+2) A *macro tile* is a rectangular region of `C` which a workgroup works on. A macro tile is highlighted in the following figure, in peppermint green. 
 
 [[figures/global_tight2.png]]
 
-At a high level, workgroups sequentially load the *load tiles* needed for their *macro tile* from global memory into local memory. From local memory, each thread in the workgroup then loads some elements into private memory (registers) and does the muultiplications required. This tried-and-tested approach to implementing GEMM was used by [Volkov, V. and Demmel, J. W. (2008)](http://dl.acm.org/citation.cfm?id=1413402). 
+At a high level, the algorithm works as follows. Workgroups sequentially load the load tiles needed for their macro tile from global memory into local memory. From local memory, each thread in the workgroup then loads some elements into private memory (registers) and does the multiplications required. Finally scaling is done with alpha and beta and the result is written back to C in global memory. This tried-and-tested approach to implementing GEMM seems to have first been used by [Volkov, V. and Demmel, J. W. (2008)](http://dl.acm.org/citation.cfm?id=1413402). 
 
 
-- `MIC` (one for `A` and one for `B`) is the micro tile length. This is the number of elements of `C` in the `A` (`B`) direction a thread will work on. The total number of elements of `C` a thread works on is the product of the 2 `MIC`s.
+- `MIC` (one for `A` and one for `B`) is the micro tile length. This is the number of elements of `C` in the `A` (`B`) direction a thread will work on. The total number of elements of `C` a thread works on is the product of the 2 `MIC`s. Each thread is allocated registers (private memory) of size `MIC-A` + `MIC-B` + `MIC-A`.`MIC_B`, where the third term are registers used to accumulate the outer product of the first two.
 
 - `PAD` (one for `A` and one for `B`) is the padding applied to a load tile of local data memory (LDS). 
 
@@ -44,7 +44,7 @@ At a high level, workgroups sequentially load the *load tiles* needed for their 
 
 - `GAL` group allocation. This controls how workgroup IDs are mapped to *macro tiles* in `C`. `GAL` is one of `BYROW`, `BYCOL`  and `SUCOL`. If it is `BYROW`, workgroups are mapped row-by-row. If it is `BYCOL`, workgroups are mapped column-by-column. Otherwise if it is `SUCOL`, workgroups are mapped by blocks within super-columns. This is illustrated in the figure below. 
 
-[[figures/ga2.png]]
+[[figures/ga.png]]
 
 - `PUN` pragma unroll. If this is `YES` then ```#pragma unroll``` is inserted liberally around most for-loops.
 
