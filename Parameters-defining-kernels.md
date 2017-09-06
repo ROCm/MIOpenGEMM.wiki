@@ -56,7 +56,7 @@ TODO : figure
 
 - `ICE` number of workitems (threads) per `C` element. The standard GEMM algorithm has each element of `C` processed by 1 thread, but it is possible to divide work in the `k`-direction between threads which then write their results to `C` atomically when complete. In the first figure, if red and yellow unroll tiles are processed by separate work groups, then `ICE` is 1
 
-- `IWI` inter-weave the workitems. This describes, when `ICE` > 1, how work in the `k`-direction is divided between threads.  if `IWI` is `YES`, then the work is divided at a granularity of `UNR`. In other words, if `IWI` is `YES`, workgroup regions are inter-woven. In the first figure `IWI` is `YES`. If `IWI` is `NO` then threads process contiguous sections of `C`, so in figure 1 a first workgroup would process the first the unrolls and a second workgroup would process unrolls 4 (red), 5 (yellow) and 6 (red). 
+- `IWI` inter-weave the `ICE` (above). This describes, when `ICE` > 1, how work in the `k`-direction is divided between threads.  if `IWI` is `YES`, then the work is divided at a granularity of `UNR`. In other words, if `IWI` is `YES`, workgroup regions are inter-woven. In the first figure `IWI` is `YES`. If `IWI` is `NO` then threads process contiguous sections of `C`, so in figure 1 a first workgroup would process the first the unrolls and a second workgroup would process unrolls 4 (red), 5 (yellow) and 6 (red). 
 
 - `SZT` use size_t. If `YES`, then all integer types appearing in the OpenCL kernel string will be u_long. This parameter is more for debugging, `SZT` is never `YES` for optimal performance.  
 
