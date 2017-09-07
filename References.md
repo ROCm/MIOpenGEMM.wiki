@@ -14,5 +14,7 @@
 
 6) Accelerating cuBLAS/cuDNN using Input-Aware Auto-Tuning: The ISAAC library { [code](https://github.com/ptillet/isaac) and [slides](http://on-demand.gputechconf.com/gtc/2017/presentation/s7150-philippe-tillet-accelerating-cublas-cudnn-using-input-aware.pdf) }
 
+7) A three-dimensional approach to parallel matrix multiplication { [Agarwal et al. (1995)](http://ieeexplore.ieee.org/document/5389455/?reload=true) }
+
 More coming soon.
 
