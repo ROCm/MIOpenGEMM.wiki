@@ -1,0 +1,1 @@
+We define the *geometry* for a GEMM problem by the following parameters: `isColMajor`, `tA`, `tB`, `m`, `n`, `k`, `wSpaceSize`, `floattype`. Geometry parameters are included as `#define`s in OpenCL kernel strings, this is why every distinct geometry requires distinct MIOpenGEMM kernels.
