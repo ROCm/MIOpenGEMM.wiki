@@ -60,7 +60,7 @@ alpha, A, offA, lda, B, offB, ldb, beta, C, offC, ldc,
 // assuming no workspace for now
 nullptr,0,0, 
 
-// MIOpenGEMM only allows only 1 cl_command_queue
+// MIOpenGEMM only allows 1 cl_command_queue
 &queues[0], n_waitlist, waitlist, &events[0],  
 
 // this is the first run with this GEMM geometry, so ID is negative  
