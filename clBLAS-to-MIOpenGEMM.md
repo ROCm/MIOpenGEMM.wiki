@@ -48,7 +48,8 @@ The equivalent code using MIOpenGEMM might look like this:
 
 ```c++
 
-// first "warm-up" call for this GEMM geometry,   
+// first "warm-up" call for this GEMM geometry 
+// (generating kernel source string, compiling, etc).    
 MIOpenGEMM::GemmStatus status = MIOpenGEMM::xgemm<float>(
 // isColMajor, tA and tB are now bool
 isColMajor, tA, tB, M, N, K,
@@ -77,7 +78,9 @@ for (int i = 1; i < 10; ++i){
 ```
 
 The differences are
-1) enums `order`, `transA`, `transB` are converted to bools `isColMajor`, `tA`, `tA`
-2) the three workspace parameters are included 
-3) `numEventsInWaitList` is removed, and arrays queues and events must have length 1.
+1) enums `order`, `transA`, `transB` are converted to bools `isColMajor`, `tA`, `tB`
+2) three workspace parameters are included 
+3) `numEventsInWaitList` is removed, and the arrays `queues` and `events` must now have length 1.
 4) `ID` is added. 
+
+In the above example the loop is for a unchanging Geometry (TODO).
