@@ -48,8 +48,8 @@ The equivalent code using MIOpenGEMM might look like this:
 
 ```c++
 
-// first "warm-up" call for this GEMM geometry 
-// (generating kernel source string, compiling, etc).    
+// First, a "warm-up" call for this GEMM geometry, for 
+// generating kernel source string, compiling, etc.    
 auto stat = MIOpenGEMM::xgemm<float>(
 // isColMajor, tA and tB are now bool
 isColMajor, tA, tB, M, N, K,
