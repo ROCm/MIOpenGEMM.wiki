@@ -1,4 +1,4 @@
-The [clBLAS](https://github.com/clMathLibraries/clBLAS) API for sgemm is, 
+Here we discuss how to convert a clBLAS API call to an MIOpenGEMM API call. The [clBLAS](https://github.com/clMathLibraries/clBLAS) API for sgemm is, 
 
 ```c++
 clblasStatus
