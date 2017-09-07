@@ -88,4 +88,4 @@ In the above example, the for-loop is for a unchanging [[GEMM Geometry]]. If the
 
 There are 2 situations when a Geometry needs to be run with a negative ID more than once. They are, 
 1) If it is run on several (different?) devices. 
-2) If it is run on multiple (host) threads which might run GEMM on this Geometry simultaneously. (TODO: clarify this and give an example).
+2) If it is run on multiple host threads which run GEMM on this Geometry simultaneously. (TODO: clarify this and give an example).
