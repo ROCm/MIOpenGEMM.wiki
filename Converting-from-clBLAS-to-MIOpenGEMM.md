@@ -76,3 +76,8 @@ for (int i = 1; i < 10; ++i){
 }
 ```
 
+The differences are
+1) enums `order`, `transA`, `transB` are converted to bools `isColMajor`, `tA`, `tA`
+2) the three workspace parameters are included 
+3) `numEventsInWaitList` is removed, and arrays queues and events must have length 1.
+4) `ID` is added. 
