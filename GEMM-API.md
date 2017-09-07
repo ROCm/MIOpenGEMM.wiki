@@ -34,7 +34,7 @@ Note: There are cases where, even if xgemm has run a particular GEMM problem bef
 1) a different device is used to the one used previously 
 2) another thread is running xgemm on this particular GEMM problem with the cached `ID`. Using a cached `ID` on separate strings can lead to a race condition while setting kernel parameters (`cl_mem`s, `alpha`, `beta`).   
 
-Having the user manage `ID` like this results in a reduced host-side overhead for GEMM calls, and as a result small GEMM problems are faster. An example of xgemm being is used is in examples/apiexample1.cpp. Another is apibench/gemmbench.cpp. 
+Having the user manage `ID` like this results in a reduced host-side overhead for GEMM calls, and as a result small GEMM problems are faster. An example of xgemm being is used is in [examples/apiexample1.cpp](https://github.com/ROCmSoftwarePlatform/MIOpenGEMM/blob/master/examples/apiexample1.cpp). Another is apibench/gemmbench.cpp. 
 
 
 
