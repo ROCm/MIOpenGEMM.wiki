@@ -54,7 +54,7 @@ At a high level, the algorithm works as follows. Workgroups sequentially load th
 - `PUN` pragma unroll. If this is `YES` then ```#pragma unroll``` is inserted liberally around most for-loops.
 
 - `ICE` number of workitems (threads) per `C` element. The standard GEMM algorithm has each element of `C` processed by 1 thread, but it is possible to divide work in the `k`-direction between threads which then write their results to `C` atomically when complete. In the first figure, if red and yellow unroll tiles are processed by separate work groups, then `ICE` is 1. The idea was described in [Agarwal et al.
-(1995)](http://ieeexplore.ieee.org/document/5389455/?reload=true) and is used in the [isaac](https://github.com/ptillet/isaac) library.
+(1995)](http://ieeexplore.ieee.org/document/5389455/?reload=true) and is used in the [ISAAC](https://github.com/ptillet/isaac) library.
 
 - `IWI` inter-weave the `ICE` (above). This describes, when `ICE` > 1, how work in the `k`-direction is divided between threads.  if `IWI` is `YES`, then the work is divided at a granularity of `UNR`. In other words, if `IWI` is `YES`, workgroup regions are inter-woven. In the first figure `IWI` is `YES`. If `IWI` is `NO` then threads process contiguous sections of `C`, so in figure 1 a first workgroup would process the first the unrolls and a second workgroup would process unrolls 4 (red), 5 (yellow) and 6 (red). 
 
