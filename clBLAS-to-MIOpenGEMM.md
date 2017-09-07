@@ -80,8 +80,8 @@ for (int i = 1; i < 10; ++i){
 
 The differences between clBLAS and MIOpenGEMM APIs are,
 1) enums `order`, `transA`, `transB` are converted to bools `isColMajor`, `tA`, `tB`
-2) three workspace parameters are included 
-3) `numEventsInWaitList` is removed, and the arrays `queues` and `events` must now have length 1.
+2) three workspace parameters are added 
+3) `numEventsInWaitList` is removed, arrays `queues` and `events` must have length 1.
 4) `ID` is added. 
 
 In the above example, the loop is for a unchanging [[GEMM Geometry]]. If the Geometry were to change in the loop, the `ID` passed would need to -1.   
