@@ -44,34 +44,36 @@ for (int i = 0; i < 10; ++i){
   );
 }
 ```
-The equivalent loop using MIOpenGEMM looks like this:
+The equivalent code using MIOpenGEMM might look like this:
 
 ```c++
 
-MIOpenGEMM::GemmStatus status = 
-MIOpenGEMM::xgemm<float>(
-// isColMajor, tA and tB are now bool
-isColMajor, tA, tB, M, N, K,
+// first "warm-up" call for this GEMM geometry,   
+MIOpenGEMM::GemmStatus status = MIOpenGEMM::xgemm<float>(
+  // isColMajor, tA and tB are now bool
+  isColMajor, tA, tB, M, N, K,
 
-// unchanged from clBLAS
-alpha, A, offA, lda, B, offB, ldb, beta, C, offC, ldc,
+  // unchanged from clBLAS
+  alpha, A, offA, lda, B, offB, ldb, beta, C, offC, ldc,
 
-// assuming no workspace for now
-nullptr,0,0, 
+  // assuming no workspace for now
+  nullptr,0,0, 
 
-// MIOpenGEMM only allows only 1 cl_command_queue
-&queues[0], n_waitlist, waitlist, &events[0],  
+  // MIOpenGEMM only allows only 1 cl_command_queue
+  &queues[0], n_waitlist, waitlist, &events[0],  
 
-// first run with this GEMM geometry, so ID is negative  
--1);
+  // this is the first run with this GEMM geometry, so ID is negative  
+  -1
+);
 
 int ID_for_this_geometry = status.ID;
 
-// Now run with the cached compiled kernel
+// Now run with the cached and compiled kernel
 for (int i = 1; i < 10; ++i){
   auto stat = MIOpenGEMM::xgemm<float>(
-  isColMajor, tA, tB, M, N, K, alpha, A, offA, lda, B, offB, ldb, beta, C, offC, ldc,
-  nullptr,0,0, &queues[0], n_waitlist, waitlist, &events[0],  ID_for_this_geometry);
+  isColMajor, tA, tB, M, N, K, alpha, A, offA, lda, B, offB, ldb, beta, 
+  C, offC, ldc, nullptr,0,0, &queues[0], n_waitlist, waitlist, &events[0],  
+  ID_for_this_geometry);
 }
 ```
 
