@@ -87,5 +87,5 @@ The differences between clBLAS and MIOpenGEMM APIs are,
 In the above example, the loop is for a unchanging [[GEMM Geometry]]. If the Geometry were to change in the loop, the `ID` passed would need to -1.   
 
 There are 2 situations when a Geometry needs to be run with a negative ID more than once. They are, 
-1) If it is run several (different?) devices. 
-2) If it is run on multiple (host) threads which might run GEMM on the Geometry simultaneously. (TODO: clarify this and give an example).
+1) If it is run on several (different?) devices. 
+2) If it is run on multiple (host) threads which might run GEMM on this Geometry simultaneously. (TODO: clarify this and give an example).
