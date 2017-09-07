@@ -84,7 +84,7 @@ The differences between clBLAS and MIOpenGEMM APIs are,
 3) `numEventsInWaitList` is removed, arrays `queues` and `events` must have length 1.
 4) `ID` is added. 
 
-In the above example, the loop is for a unchanging [[GEMM Geometry]]. If the Geometry were to change in the loop, the `ID` passed would need to -1.   
+In the above example, the for-loop is for a unchanging [[GEMM Geometry]]. If the Geometry were to change in the loop, the `ID` passed would need to be -1.   
 
 There are 2 situations when a Geometry needs to be run with a negative ID more than once. They are, 
 1) If it is run on several (different?) devices. 
