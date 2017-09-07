@@ -50,21 +50,20 @@ The equivalent code using MIOpenGEMM might look like this:
 
 // first "warm-up" call for this GEMM geometry,   
 MIOpenGEMM::GemmStatus status = MIOpenGEMM::xgemm<float>(
-  // isColMajor, tA and tB are now bool
-  isColMajor, tA, tB, M, N, K,
+// isColMajor, tA and tB are now bool
+isColMajor, tA, tB, M, N, K,
 
-  // unchanged from clBLAS
-  alpha, A, offA, lda, B, offB, ldb, beta, C, offC, ldc,
+// unchanged from clBLAS
+alpha, A, offA, lda, B, offB, ldb, beta, C, offC, ldc,
 
-  // assuming no workspace for now
-  nullptr,0,0, 
+// assuming no workspace for now
+nullptr,0,0, 
 
-  // MIOpenGEMM only allows only 1 cl_command_queue
-  &queues[0], n_waitlist, waitlist, &events[0],  
+// MIOpenGEMM only allows only 1 cl_command_queue
+&queues[0], n_waitlist, waitlist, &events[0],  
 
-  // this is the first run with this GEMM geometry, so ID is negative  
-  -1
-);
+// this is the first run with this GEMM geometry, so ID is negative  
+-1);
 
 int ID_for_this_geometry = status.ID;
 
