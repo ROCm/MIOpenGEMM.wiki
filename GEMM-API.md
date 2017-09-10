@@ -18,23 +18,18 @@ If no workspace memory is provided, pass `w = nullptr`, `w_offset = 0` and `w_si
 
 ### ID
 
-The fourth new GEMM API parameter is `size_t ID`. Consider the GEMM problem `lda = ldb = ldc = m = n = k = 1000`, `isColMajor = tA = tB = false`.  The first time xgemm is called on this (or any) particular GEMM problem, `ID` must be negative (`ID = -1` for example). This indicates to xgemm that it must,
+The fourth new GEMM API parameter is `int ID`. This can safely be passed as any negative number (example `ID=-1`). For small GEMM geometry (like `m` = `n` = `k` = 128) a small acceleration (~15%) can be obtained by passing a certain positive ID though. Read on for more information. Consider the GEMM geometry `lda = ldb = ldc = m = n = k = 1000`, `isColMajor = tA = tB = false`.  The first time xgemm is called on this (or any) particular GEMM problem, `xgemm` must,
  
 1) determine good kernel parameters by searching for the nearest neighbor (nearest GEMM problem) in its private problem cache.
-2) generate OpenCL kernel string(s) from the kernel parameters and GEMM problem dimensions. 
+2) generate OpenCL kernel string(s) from the kernel parameters and GEMM geometry. 
 3) build/compile the OpenCL kernel string(s) to a binary. 
 4) run the binary (GEMM is run on the device)
 
-(1), (2) and especially (3) all take time, so performance on the first call to xgemm (with ID < 0) will be bad. 
+(1), (2) and especially (3) all take time, so performance on the first call to xgemm will be bad. Subsequent calls for the same GEMM geometry will skip (1), (2) and (3) though, so it just the first call which is very slow.
 
-xgemm returns a `GemmStatus` object which has a field `ID`. This `ID` identifies where the binary for this GEMM problem is cached. Subsequent calls to xgemm for the now cached GEMM problem should pass this returned ID, and so (1), (2) and (3) will be skipped.
+The first call to xgemm with a new geometry must have `ID` negative. xgemm returns a `GemmStatus` object which has a field `ID`. This `ID` identifies where the binary for this (GEMM geometry and device) is cached. Subsequent calls to xgemm for the now cached GEMM problem can pass this ID. This accelerates xgemm as xgemm does not need to determine the ID itself from GEMM geometry parameters. 
 
-Note: There are cases where, even if xgemm has run a particular GEMM problem before, -1 must still be passed for. These are if,
-
-1) a different device is used to the one used previously 
-2) another thread is running xgemm on this particular GEMM problem with the cached `ID`. Using a cached `ID` on separate strings can lead to a race condition while setting kernel parameters (`cl_mem`s, `alpha`, `beta`).   
-
-Having the user manage `ID` like this results in a reduced host-side overhead for GEMM calls, and as a result small GEMM problems are faster. An example of xgemm being is used is in [examples/apiexample1.cpp](https://github.com/ROCmSoftwarePlatform/MIOpenGEMM/blob/master/examples/apiexample1.cpp). Another is apibench/gemmbench.cpp. 
+An example of xgemm being used is in [examples/apiexample1.cpp(https://github.com/ROCmSoftwarePlatform/MIOpenGEMM/blob/master/examples/apiexample1.cpp). Another is apibench/gemmbench.cpp. 
 
 
 
