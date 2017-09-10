@@ -44,7 +44,9 @@ for (int i = 0; i < 10; ++i){
   );
 }
 ```
-The equivalent code using MIOpenGEMM might look like this:
+The equivalent code using MIOpenGEMM might look like this (if the GEMM geometry is "small" and you want to minimise the host-side overhead):
+
+
 
 ```c++
 
@@ -78,14 +80,18 @@ for (int i = 1; i < 10; ++i){
 }
 ```
 
+or more simply like this (if the GEMM geometry is not small (example : m=n=k > 200)) or you're not interested in a 15% difference on small problems:
+```c++
+for (int i = 0; i < 10; ++i){
+  stat = MIOpenGEMM::xgemm<float>(
+  isColMajor, tA, tB, M, N, K, alpha, A, offA, lda, B, offB, ldb, beta, 
+  C, offC, ldc, nullptr,0,0, &queues[0], n_waitlist, waitlist, &events[0],  
+  -1);
+}
+```
+
 The differences between clBLAS and MIOpenGEMM APIs are,
 1) enums `order`, `transA`, `transB` are converted to bools `isColMajor`, `tA`, `tB`
-2) three workspace parameters are added 
+2) three workspace parameters are added (which can safely be set to nullptr, 0, 0)
 3) `numEventsInWaitList` is removed, arrays `queues` and `events` must have length 1.
-4) `ID` is added. 
-
-In the above example, the for-loop is for a unchanging [[GEMM Geometry]]. If the Geometry were to change in the loop, the `ID` passed would need to be -1.   
-
-There are 2 situations when a Geometry needs to be run with a negative ID more than once. They are, 
-1) If it is run on several (different?) devices. 
-2) If it is run on multiple host threads which run GEMM on this Geometry simultaneously. (TODO: clarify this and give an example).
+4) `ID` is added (which can safely be set to -1)
