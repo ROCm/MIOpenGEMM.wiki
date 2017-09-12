@@ -44,14 +44,27 @@ for (int i = 0; i < 10; ++i){
   );
 }
 ```
-The equivalent code using MIOpenGEMM might look like this (if the GEMM geometry is "small" and you want to minimise the host-side overhead):
+The equivalent code using MIOpenGEMM might look like this,
+
+```c++
+for (int i = 0; i < 10; ++i){
+  auto stat = MIOpenGEMM::gemm0<float>(
+  isColMajor, tA, tB, M, N, K, 
+
+  alpha, A, offA, lda, B, offB, ldb, beta, C, offC, ldc, 
+
+  &queues[0], n_waitlist, waitlist, &events[0]);
+}
+```
 
 
+
+If the matrices `A`, `B` and `C` are very small (< 100x100), then there is another slightly faster API function xgemm, which has less host-side overhead. Using xgemm,   
 
 ```c++
 
 // First, a "warm-up" call for this GEMM geometry, for 
-// generating kernel source string, compiling, etc.    
+// generating kernel source string, compiling and getting ID.    
 auto stat = MIOpenGEMM::xgemm<float>(
 // isColMajor, tA and tB are now bool
 isColMajor, tA, tB, M, N, K,
@@ -80,18 +93,10 @@ for (int i = 1; i < 10; ++i){
 }
 ```
 
-or more simply like this (if the GEMM geometry is not small (example : m=n=k > 200)) or you're not interested in a 15% difference on small problems:
-```c++
-for (int i = 0; i < 10; ++i){
-  stat = MIOpenGEMM::xgemm<float>(
-  isColMajor, tA, tB, M, N, K, alpha, A, offA, lda, B, offB, ldb, beta, 
-  C, offC, ldc, nullptr,0,0, &queues[0], n_waitlist, waitlist, &events[0],  
-  -1);
-}
-```
-
 The differences between clBLAS and MIOpenGEMM APIs are,
 1) enums `order`, `transA`, `transB` are converted to bools `isColMajor`, `tA`, `tB`
-2) three workspace parameters are added (which can safely be set to nullptr, 0, 0)
+2) (xgemm) three workspace parameters are added (which can safely be set to nullptr, 0, 0)
 3) `numEventsInWaitList` is removed, arrays `queues` and `events` must have length 1.
-4) `ID` is added (which can safely be set to -1)
+4)  (xgemm) `ID` is added (which can safely be set to -1)
+
+Workspace can be used in certain cases to accelerate GEMM, especially when `A` and `B` are of significantly different size with leading dimension large powers of 2. 
