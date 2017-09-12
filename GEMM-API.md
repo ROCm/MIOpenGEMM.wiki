@@ -1,6 +1,6 @@
 (TODO : link to updated [documentation](https://rocmsoftwareplatform.github.io/MIOpenGEMM/doc/html/))
 
-The GEMM API is in file `gemm.hpp` and the function is 
+The GEMM API is in file `gemm.hpp`. Two functions are 
 
 ```c++
 
@@ -8,7 +8,15 @@ template <typename T>
 GemmStatus xgemm(...)
 ```
 
-The parameters are all described in `gemm.hpp`. There are 4 parameters which we discuss further here as they are non-standard in GEMM APIs. 3 pertain to workspace, 1 to kernel caching. 
+and 
+
+```c++
+
+template <typename T>
+GemmStatus gemm0(...)
+```
+
+The parameters are all described in `gemm.hpp`. `gemm0` is very similar to clBLAS GEMM, except it only takes 1 command queue. There are 4 parameters for `xgemm` which we discuss further here as they are non-standard in GEMM APIs. 3 pertain to workspace, 1 to kernel caching. 
 
 ### Workspace
 
@@ -29,7 +37,7 @@ The fourth new GEMM API parameter is `int ID`. This can safely be passed as any 
 
 The first call to xgemm with a new geometry must have `ID` negative. xgemm returns a `GemmStatus` object which has a field `ID`. This `ID` identifies where the binary for this (GEMM geometry and device) is cached. Subsequent calls to xgemm for the now cached GEMM problem can pass this ID. This accelerates xgemm as xgemm does not need to determine the ID itself from GEMM geometry parameters. 
 
-An example of xgemm being used is in [examples/apiexample1.cpp(https://github.com/ROCmSoftwarePlatform/MIOpenGEMM/blob/master/examples/apiexample1.cpp). Another is apibench/gemmbench.cpp. 
+An example of xgemm being used is in [examples/apiexample1.cpp](https://github.com/ROCmSoftwarePlatform/MIOpenGEMM/blob/master/examples/apiexample1.cpp). Another is apibench/gemmbench.cpp. 
 
 
 
