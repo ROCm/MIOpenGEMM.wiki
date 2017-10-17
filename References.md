@@ -16,5 +16,7 @@
 
 7) A three-dimensional approach to parallel matrix multiplication { [Agarwal et al. (1995)](http://ieeexplore.ieee.org/document/5389455/?reload=true) }
 
+8) Matrix multiplication beyond auto-tuning: Rewrite-based gpu code generation. { [Steuwer et al.(2016)](http://ieeexplore.ieee.org/document/7745278/) }
+
 More coming soon.
 
