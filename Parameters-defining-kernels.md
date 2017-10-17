@@ -1,10 +1,10 @@
 This Section is not important for end users of MIOpenGEMM. It describes the parameters in the C++ class `HyPas` which define the OpenCL GEMM kernel strings. A `HyPas` object is defined by 27 parameters. An example is,
 
 ```c++
-  HyPas hyperparameters
-          {{"MIC1_PAD1_PLU1_LIW1_MIW1_WOS0_VEW1",
-            "MIC2_PAD2_PLU0_LIW0_MIW1_WOS0_VEW4",
-             "UNR16_GAL2_PUN1_ICE1_IWI1_SZT0_NAW64_UFO0_MAC64_SKW11_AFI1_MIA0_MAD0"}};
+HyPas hyperparameters
+{{{"MIC1_PAD1_PLU1_LIW1_MIW1_WOS0_VEW1",
+   "MIC2_PAD2_PLU0_LIW0_MIW1_WOS0_VEW4",
+   "UNR16_GAL2_PUN1_ICE1_IWI1_SZT0_NAW64_UFO0_MAC64_SKW11_AFI1_MIA0_MAD0"}}};
 ```
 
 
